@@ -257,3 +257,18 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .map { min-height: 420px; }
 .hero-video { opacity: 0; transition: opacity .8s; }
 .hero-video.ready { opacity: 1; }
+
+/* blog */
+.post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-bottom: 30px; }
+.post-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--red); border-radius: var(--radius); padding: 24px; color: var(--text); transition: transform .15s, box-shadow .15s; }
+.post-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.1); text-decoration: none; }
+.post-card h3 { font-size: 22px; text-transform: uppercase; }
+.post-card p { color: var(--muted); flex: 1; }
+.post-card .more { font: 600 14px/1 var(--head); text-transform: uppercase; letter-spacing: 1px; color: var(--red); }
+.post-date, .post-meta { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.post-body { font-size: 17px; }
+.post-body h2 { font-size: 28px; text-transform: uppercase; margin-top: 36px; }
+.post-body ul { padding-left: 22px; }
+.post-body li { margin-bottom: 8px; }
+.side-related a { display: block; padding: 12px 0; font-weight: 600; color: var(--ink); }
+.side-related i { color: var(--red); width: 22px; }
