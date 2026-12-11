@@ -360,3 +360,5 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .side-related i { color: var(--red); width: 22px; }
 .blog-topic { font-size: 26px; text-transform: uppercase; margin: 8px 0 18px; }
 .blog-topic a { color: var(--ink); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
