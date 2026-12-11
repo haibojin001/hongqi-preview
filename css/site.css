@@ -149,7 +149,6 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .rev-brand .fa-google { color: #4285f4; font-size: 20px; }
 .rev-summary { display: flex; align-items: center; gap: 8px; margin: 0; }
 .rev-summary strong { font-size: 22px; line-height: 1; }
-.rev-summary a { font-size: 14px; color: #5f6368; }
 .rev-note { margin: 0 0 12px; font-size: 14px; color: #555; }
 .rev-carousel { position: relative; }
 .rev-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
