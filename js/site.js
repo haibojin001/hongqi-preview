@@ -74,4 +74,31 @@
     var started = vid.play();
     if (started && started.catch) started.catch(function () {}); // autoplay refused: the still stays.
   }
+
+  // Review cards: arrow buttons page through the row; swipe and trackpad scrolling work without them.
+  document.querySelectorAll('.rev-carousel').forEach(function (box) {
+    var track = box.querySelector('.rev-track');
+    var prev = box.querySelector('.rev-prev');
+    var next = box.querySelector('.rev-next');
+    if (!track || !prev || !next) return;
+    function step() {
+      var card = track.querySelector('.rev-card');
+      return card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
+    }
+    function update() {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+    function go(dir) {
+      track.scrollBy({ left: dir * step(), behavior: calm ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    prev.hidden = false;
+    next.hidden = false;
+    box.classList.add('ready');
+    update();
+  });
 })();
