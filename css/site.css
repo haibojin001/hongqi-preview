@@ -372,8 +372,8 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .hours th, .hours td { white-space: nowrap; padding-right: 14px; }
 .site-footer .hours th, .site-footer .hours td { font-size: 14px; }
 .map { min-height: 420px; }
-.hero-video { opacity: 0; transition: opacity .8s; }
-.hero-video.ready { opacity: 1; }
+.hero-video + .hero-media { transition: opacity .8s; }
+.hero-video.ready + .hero-media { opacity: 0; }
 
 /* blog */
 .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-bottom: 30px; }

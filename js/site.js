@@ -63,16 +63,41 @@
     if (row.getAttribute('data-days').split(' ').indexOf(day) !== -1) row.classList.add('today');
   });
 
-  // Hero video: desktop only, and not when the visitor asks for less motion or less data.
+  // Hero video: screens 768px and wider, and not when the visitor asks for less motion or less data.
+  // Browsers sometimes refuse or pause a muted video (battery saver, a tab opened in the background,
+  // coming back with the Back button), so it tries again whenever the page shows, the video comes
+  // into view, or the visitor first clicks or types. A window widened past 768px starts it too.
   var vid = document.querySelector('.hero-video[data-src]');
   var saveData = navigator.connection && navigator.connection.saveData;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (vid && window.innerWidth >= 768 && !saveData && !calm) {
-    vid.addEventListener('playing', function () { vid.classList.add('ready'); }, { once: true });
-    vid.preload = 'auto';
-    vid.src = vid.getAttribute('data-src');
-    var started = vid.play();
-    if (started && started.catch) started.catch(function () {}); // autoplay refused: the still stays.
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 768px)') : { matches: window.innerWidth >= 768 };
+  if (vid && !saveData && !calm) {
+    var play = function () {
+      if (!vid.getAttribute('src') || !vid.paused || document.hidden) return;
+      var tried = vid.play();
+      if (tried && tried.catch) tried.catch(function () {}); // refused for now: the still stays until the next try.
+    };
+    var start = function () {
+      if (vid.getAttribute('src') || !wide.matches) return;
+      vid.muted = true;
+      vid.autoplay = true;
+      vid.preload = 'auto';
+      vid.addEventListener('playing', function () { vid.classList.add('ready'); }, { once: true });
+      vid.addEventListener('canplay', play);
+      vid.src = vid.getAttribute('data-src');
+      play();
+    };
+    start();
+    if (wide.addEventListener) wide.addEventListener('change', start);
+    else if (wide.addListener) wide.addListener(start);
+    document.addEventListener('visibilitychange', play);
+    window.addEventListener('pageshow', play);
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (type) {
+      document.addEventListener(type, play, { passive: true });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (seen) { if (seen[0].isIntersecting) play(); }).observe(vid);
+    }
   }
 
   // Review cards: arrow buttons page through the row; swipe and trackpad scrolling work without them.
