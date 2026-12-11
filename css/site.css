@@ -135,7 +135,9 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .home-makes-note { margin: 22px auto 16px; color: var(--muted); font-size: 14px; }
 
 /* how it works */
-.hero-rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: #fff; font-size: 15px; text-decoration: none; }
+/* The rating hangs below the buttons, in the hero's bottom padding: the buttons keep their place under the video captions. */
+.hero-actions { position: relative; }
+.hero-rating { position: absolute; top: 100%; left: 0; display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: #fff; font-size: 15px; white-space: nowrap; text-decoration: none; }
 .hero-rating:hover span { text-decoration: underline; }
 .hero-rating strong { font-size: 18px; }
 .hero-rating .fa-google { font-size: 18px; }
@@ -333,7 +335,8 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
   .referral-tab { right: 12px; bottom: calc(56px + env(safe-area-inset-bottom)); min-width: 170px; min-height: 44px; padding: 6px 10px; }
 }
 @media (min-width: 768px) {
-  .hero-in { padding-bottom: min(clamp(176px, calc(326px - 11.3vw), 214px), calc(240px - 2.5vw)); }
+  /* Keeps the buttons just under the video's mid-frame captions (about 12px of air), never on them. */
+  .hero-in { padding-bottom: min(clamp(164px, calc(314px - 11.3vw), 202px), calc(228px - 2.5vw)); }
 }
 @media (min-width: 1800px) {
   /* The video captions grow wider and taller as the frame fills an ultrawide screen. */
