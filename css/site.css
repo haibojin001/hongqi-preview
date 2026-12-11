@@ -424,4 +424,11 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .news-video figcaption { font-size: 13px; color: var(--muted); padding: 12px 0 0; }
 .news-badge { display: flex; align-items: center; gap: 16px; margin: 16px 0 0; padding: 14px 18px; background: #111; color: #fff; border-left: 5px solid var(--red); border-radius: var(--radius); font: 600 16px/1.3 var(--head); text-transform: uppercase; letter-spacing: .5px; }
 .news-badge img { flex: none; width: 96px; height: auto; border-radius: 3px; }
+button.news-badge { width: 100%; border-top: 0; border-right: 0; border-bottom: 0; cursor: pointer; text-align: left; transition: background-color .15s; }
+button.news-badge:hover, button.news-badge:focus-visible { background: #000; }
+.nb-text { flex: 1; }
+.nb-cta { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--radius); background: var(--red); color: #fff; font-size: 14px; white-space: nowrap; transition: transform .15s; }
+.nb-cta .fa { font-size: 18px; }
+button.news-badge:hover .nb-cta { transform: scale(1.04); }
+@media (max-width: 760px) { button.news-badge { flex-wrap: wrap; } .nb-cta { width: 100%; justify-content: center; } }
 @media (max-width: 560px) { .nv-kicker { font-size: 11px; letter-spacing: 2px; } .nv-play { width: 58px; height: 58px; font-size: 22px; margin: 8px 0 4px; } .news-badge { font-size: 13px; gap: 12px; } .news-badge img { width: 72px; } }

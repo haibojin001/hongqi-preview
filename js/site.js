@@ -154,4 +154,29 @@
       v.focus();
     });
   });
+
+  // News video: the badge button swaps the window between the two videos (both stream from their owner's server).
+  document.querySelectorAll('.nv-switch').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var fig = btn.closest('figure');
+      var v = fig.querySelector('video');
+      var source = v.querySelector('source');
+      var cover = fig.querySelector('.nv-cover');
+      var cap = fig.querySelector('figcaption');
+      var label = btn.querySelector('.nb-label');
+      ['src', 'caption', 'label'].forEach(function (k) {
+        var a = btn.getAttribute('data-' + k), b = btn.getAttribute('data-' + k + '-alt');
+        btn.setAttribute('data-' + k, b);
+        btn.setAttribute('data-' + k + '-alt', a);
+        if (k === 'src') source.src = a;
+        if (k === 'caption') cap.textContent = a;
+        if (k === 'label') label.textContent = a;
+      });
+      if (cover) cover.hidden = true;
+      v.load();
+      var started = v.play();
+      if (started && started.catch) started.catch(function () {});
+      fig.querySelector('.nv-frame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 })();
