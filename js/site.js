@@ -64,34 +64,53 @@
   });
 
   // Hero video: screens 768px and wider, and not when the visitor asks for less motion or less data.
-  // Browsers sometimes refuse or pause a muted video (battery saver, a tab opened in the background,
-  // coming back with the Back button), so it tries again whenever the page shows, the video comes
-  // into view, or the visitor first clicks or types. A window widened past 768px starts it too.
+  // The video lies under the storefront still and gets its file only once the still is on screen, so
+  // nothing of it (not even Safari's own play button) shows until it really plays; then the still fades
+  // out, and it comes back whenever the video stops. Browsers sometimes refuse or pause a muted video
+  // (battery saver, a background tab, the Back button), so it tries again whenever the page shows, the
+  // video comes into view, or the visitor first clicks or types. A window widened past 768px starts it too.
   var vid = document.querySelector('.hero-video[data-src]');
   var saveData = navigator.connection && navigator.connection.saveData;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var wide = window.matchMedia ? window.matchMedia('(min-width: 768px)') : { matches: window.innerWidth >= 768 };
   if (vid && !saveData && !calm) {
+    var still = vid.nextElementSibling;
     var play = function () {
       if (!vid.getAttribute('src') || !vid.paused || document.hidden) return;
       var tried = vid.play();
       if (tried && tried.catch) tried.catch(function () {}); // refused for now: the still stays until the next try.
     };
+    // Some browsers refuse a start made while the page is still settling: ask again each second for ten seconds.
+    var timer = null;
+    var keepTrying = function () {
+      var left = 10;
+      clearInterval(timer);
+      timer = setInterval(function () {
+        if (!vid.paused || --left < 0) clearInterval(timer);
+        else play();
+      }, 1000);
+    };
     var start = function () {
-      if (vid.getAttribute('src') || !wide.matches) return;
+      if (vid.getAttribute('src') || !wide.matches || (still && !still.complete)) return;
       vid.muted = true;
       vid.autoplay = true;
       vid.preload = 'auto';
-      vid.addEventListener('playing', function () { vid.classList.add('ready'); }, { once: true });
-      vid.addEventListener('canplay', play);
       vid.src = vid.getAttribute('data-src');
       play();
+      keepTrying();
     };
+    vid.addEventListener('playing', function () { vid.classList.add('ready'); });
+    vid.addEventListener('pause', function () { vid.classList.remove('ready'); });
+    vid.addEventListener('canplay', play);
+    if (still) {
+      still.addEventListener('load', start);
+      still.addEventListener('error', start);
+    }
     start();
     if (wide.addEventListener) wide.addEventListener('change', start);
     else if (wide.addListener) wide.addListener(start);
-    document.addEventListener('visibilitychange', play);
-    window.addEventListener('pageshow', play);
+    document.addEventListener('visibilitychange', function () { play(); keepTrying(); });
+    window.addEventListener('pageshow', function () { play(); keepTrying(); });
     ['pointerdown', 'keydown', 'touchend'].forEach(function (type) {
       document.addEventListener(type, play, { passive: true });
     });

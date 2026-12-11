@@ -373,6 +373,11 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .site-footer .hours th, .site-footer .hours td { font-size: 14px; }
 .map { min-height: 420px; }
 .hero-video + .hero-media { transition: opacity .8s; }
+/* The hero video never shows browser controls, including Safari's play button on a video that has not started.
+   One rule each: a browser drops a whole selector list if it does not know one of the names. */
+.hero-video::-webkit-media-controls { display: none !important; }
+.hero-video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.hero-video::-webkit-media-controls-overlay-play-button { display: none !important; }
 .hero-video.ready + .hero-media { opacity: 0; }
 
 /* blog */
