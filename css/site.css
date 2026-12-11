@@ -135,6 +135,11 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .home-makes-note { margin: 22px auto 16px; color: var(--muted); font-size: 14px; }
 
 /* how it works */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1000px; margin: 28px auto 24px; text-align: left; }
+.quote { margin: 0; padding: 20px 22px; background: #fff; border-radius: var(--radius); border-left: 4px solid var(--red); }
+.quote blockquote { margin: 0; }
+.quote p { margin: 0; font-size: 17px; line-height: 1.5; }
+.quote figcaption { margin-top: 10px; font-size: 14px; color: #555; }
 .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1000px; margin: 32px auto 0; }
 .how-card { background: #fafafa; padding: 26px 24px; border: 1px solid var(--line); border-radius: var(--radius); }
 .how-card i { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: var(--radius); background: #fceeed; color: var(--red-dark); font-size: 22px; }
@@ -314,7 +319,7 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 }
 @media (max-width: 700px) {
   .home-makes .make-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .about-story, .work-grid, .how-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-story, .work-grid, .how-grid, .quotes { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .section, .booking-wrap #appointment { padding: 56px 0; }
