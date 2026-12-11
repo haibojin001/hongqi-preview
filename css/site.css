@@ -89,7 +89,8 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
   font: 600 15px/1.2 var(--head); text-transform: uppercase; letter-spacing: .55px;
 }
 .referral-tab:hover, .referral-tab:focus-visible { background: #2c2c2c; text-decoration: none; }
-.referral-tab span { flex: 1; }
+.referral-tab > span { flex: 1; }
+.referral-reward { display: block; margin-top: 3px; color: #ff9c94; font: 600 12px/1.25 var(--body); text-transform: none; letter-spacing: 0; }
 .referral-tab .fa-gift { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #332427; color: #ff8a80; }
 .referral-tab .fa-angle-right { color: #ccc; font-size: 18px; }
 
