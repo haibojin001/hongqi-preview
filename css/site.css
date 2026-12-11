@@ -400,3 +400,13 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .blog-topic a { color: var(--ink); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* News */
+.news-strip { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; background: #111; color: #fff; padding: 14px 20px; font: 600 15px/1.3 var(--head); text-transform: uppercase; letter-spacing: .5px; text-align: center; }
+.news-strip:hover { text-decoration: none; background: #000; }
+.news-strip .fa { color: var(--red); font-size: 20px; }
+.news-strip .more { color: var(--red); white-space: nowrap; }
+.news-card img { width: calc(100% + 53px); max-width: none; height: auto; margin: -24px -24px 16px -29px; border-radius: 0 var(--radius) 0 0; }
+.news-video { margin: 0 0 28px; }
+.news-video video { display: block; width: 100%; height: auto; background: #000; border-radius: var(--radius); }
+.news-video figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
