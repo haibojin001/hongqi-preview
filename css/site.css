@@ -213,6 +213,8 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .side-list { list-style: none; padding: 0; margin: 0; }
 .side-list a { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 15px; }
 .side-list i { color: var(--red); width: 22px; }
+.side-facts { list-style: none; padding: 0; margin: 0 0 8px; }
+.side-facts li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .steps { padding-left: 22px; font-size: 17px; }
 .steps li { margin-bottom: 12px; }
 
