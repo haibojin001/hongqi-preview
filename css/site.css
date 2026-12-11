@@ -135,11 +135,22 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .home-makes-note { margin: 22px auto 16px; color: var(--muted); font-size: 14px; }
 
 /* how it works */
-.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1000px; margin: 28px auto 24px; text-align: left; }
-.quote { margin: 0; padding: 20px 22px; background: #fff; border-radius: var(--radius); border-left: 4px solid var(--red); }
-.quote blockquote { margin: 0; }
-.quote p { margin: 0; font-size: 17px; line-height: 1.5; }
-.quote figcaption { margin-top: 10px; font-size: 14px; color: #555; }
+.rev-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto 20px; }
+.rev-head .sec-h { margin-bottom: 14px; }
+.rev-summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; font-size: 16px; }
+.rev-summary .fa-google, .rev-who .fa-google { color: #4285f4; font-size: 20px; }
+.rev-num { font-size: 30px; line-height: 1; }
+.rev-note { max-width: 1000px; margin: 0 auto 14px; font-size: 14px; color: #555; }
+.stars { position: relative; display: inline-block; font-size: 18px; line-height: 1; letter-spacing: 2px; color: #dadce0; white-space: nowrap; }
+.stars-fill { position: absolute; left: 0; top: 0; overflow: hidden; color: #fbbc04; }
+.rev-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto; }
+.rev-card { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 18px 20px; background: #fff; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.rev-who { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.rev-who .fa-google { margin-left: auto; font-size: 18px; }
+.rev-avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 600; }
+.rev-card blockquote { margin: 0; }
+.rev-card p { margin: 0; font-size: 16px; line-height: 1.55; }
+.rev-more { margin-top: auto; font-size: 14px; }
 .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1000px; margin: 32px auto 0; }
 .how-card { background: #fafafa; padding: 26px 24px; border: 1px solid var(--line); border-radius: var(--radius); }
 .how-card i { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: var(--radius); background: #fceeed; color: var(--red-dark); font-size: 22px; }
@@ -319,7 +330,9 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 }
 @media (max-width: 700px) {
   .home-makes .make-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .about-story, .work-grid, .how-grid, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .about-story, .work-grid, .how-grid { grid-template-columns: minmax(0, 1fr); }
+  .rev-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .rev-card { flex: 0 0 85%; scroll-snap-align: start; }
 }
 @media (max-width: 560px) {
   .section, .booking-wrap #appointment { padding: 56px 0; }
