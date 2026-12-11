@@ -143,4 +143,15 @@
     box.classList.add('ready');
     update();
   });
+
+  // News video: the cover button starts the video (the video streams from its owner's server).
+  document.querySelectorAll('.nv-cover').forEach(function (cover) {
+    cover.addEventListener('click', function () {
+      var v = cover.parentNode.querySelector('video');
+      cover.hidden = true;
+      var started = v.play();
+      if (started && started.catch) started.catch(function () {});
+      v.focus();
+    });
+  });
 })();
