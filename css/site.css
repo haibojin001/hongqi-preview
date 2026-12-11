@@ -407,6 +407,6 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .news-strip .fa { color: var(--red); font-size: 20px; }
 .news-strip .more { color: var(--red); white-space: nowrap; }
 .news-card img { width: calc(100% + 53px); max-width: none; height: auto; margin: -24px -24px 16px -29px; border-radius: 0 var(--radius) 0 0; }
-.news-video { margin: 0 0 28px; }
-.news-video video { display: block; width: 100%; height: auto; background: #000; border-radius: var(--radius); }
-.news-video figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.news-embed { margin: 0 0 28px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.news-embed iframe { display: block; width: 100%; height: 700px; border: 0; }
+@media (max-width: 560px) { .news-embed iframe { height: 740px; } }
