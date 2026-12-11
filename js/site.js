@@ -4,14 +4,45 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('main-nav');
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+  if (header && toggle && nav) {
+    var groups = nav.querySelectorAll('.nav-group');
+
+    function closeGroups(keep) {
+      groups.forEach(function (group) {
+        if (group !== keep) group.open = false;
+      });
+    }
+
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.innerHTML = open ? '<i class="fa fa-times"></i>' : '<i class="fa fa-bars"></i>';
+      toggle.querySelector('i').className = open ? 'fa fa-times' : 'fa fa-bars';
+      if (!open) closeGroups();
+    }
+
+    toggle.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('open'));
     });
-    nav.addEventListener('click', function (ev) {
-      if (ev.target.tagName === 'A') nav.classList.remove('open');
+
+    document.addEventListener('click', function (ev) {
+      var target = ev.target;
+      if (!header.contains(target) || target.closest('.main-nav a')) {
+        setMenu(false);
+      } else {
+        closeGroups(target.closest('.nav-group'));
+      }
+    });
+
+    header.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      var activeGroup = nav.querySelector('.nav-group[open]');
+      if (activeGroup) {
+        activeGroup.open = false;
+        activeGroup.querySelector('summary').focus();
+      } else if (nav.classList.contains('open')) {
+        setMenu(false);
+        toggle.focus();
+      }
     });
   }
 
