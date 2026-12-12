@@ -37,7 +37,9 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .topbar a { color: #fff; }
 .topbar-in { display: flex; gap: 22px; align-items: center; min-height: 36px; flex-wrap: wrap; }
 .topbar i { color: var(--red); margin-right: 4px; }
-.topbar-right { margin-left: auto; }
+.topbar-award { margin-left: auto; }
+.topbar .topbar-award i { color: #e0b33a; }
+.topbar-award + .topbar-right { margin-left: 0; }
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 3px solid var(--red); transition: box-shadow .2s; }
 .site-header.scrolled { box-shadow: 0 4px 18px rgba(0,0,0,.12); }
 .header-in { display: flex; align-items: center; gap: 24px; min-height: 84px; }
@@ -364,6 +366,8 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
   .hero .btn-lg { padding: 11px 12px; font-size: 15px; }
   .topbar-in { gap: 0 12px; padding-block: 5px; }
   .topbar-hours { order: 1; width: 100%; }
+  .topbar-award { order: 2; width: 100%; margin-left: 0; }
+  .topbar-award + .topbar-right { margin-left: auto; }
   .trust-item { font-size: 13px; padding: 16px 10px; }
   .trust-item i { font-size: 22px; }
   .form-group.col-md-6, .row2 { flex-basis: 100%; grid-template-columns: 1fr; }
