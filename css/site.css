@@ -324,8 +324,6 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
   .trust-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trust-item:nth-child(3) { border-left: 0; }
   .visit-grid, .svc-layout, .faq-layout, .footer-grid { grid-template-columns: 1fr; }
-  .ref-layout { grid-template: "summary" "terms" "form" / 1fr; }
-  .ref-layout > .card-form { margin-top: 44px; }
   .credential-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .make-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .svc-side, .faq-toc { position: static; }
@@ -347,8 +345,8 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 }
 @media (max-width: 767px) {
   .hero { min-height: 520px; }
-  .ref-layout { grid-template-areas: "summary" "form" "terms"; row-gap: 28px; }
-  .ref-box, .ref-layout > .card-form { margin: 0; }
+  .ref-layout { grid-template: "summary" "form" "terms" / 1fr; row-gap: 28px; }
+  .ref-box { margin-bottom: 0; }
 }
 @media (max-width: 1180px) and (min-width: 701px) {
   .rev-card { flex-basis: calc((100% - 32px) / 3); }
