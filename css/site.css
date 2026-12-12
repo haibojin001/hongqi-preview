@@ -274,9 +274,10 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .cta-band h2 { color: #fff; margin: 0; font-size: 30px; text-transform: uppercase; }
 
 /* referral */
-.ref-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px 44px; align-items: start; }
-.ref-box { background: var(--gray); padding: 26px; border-radius: var(--radius); border-left: 5px solid var(--red); }
-.ref-terms { grid-column: -2 / -1; }
+.ref-layout { display: grid; grid-template: "summary form" auto "terms form" 1fr / 1fr 1.1fr; column-gap: 44px; align-items: start; }
+.ref-box { grid-area: summary; background: var(--gray); padding: 26px; border-radius: var(--radius); border-left: 5px solid var(--red); margin-bottom: 24px; }
+.ref-layout > .card-form { grid-area: form; }
+.ref-terms { grid-area: terms; }
 .terms { padding-left: 20px; font-size: 14px; color: var(--muted); }
 .terms li { margin-bottom: 6px; }
 .card-form { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--red); padding: 28px; border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0,0,0,.06); }
@@ -322,7 +323,9 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
   .brand img { height: 52px; }
   .trust-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trust-item:nth-child(3) { border-left: 0; }
-  .visit-grid, .svc-layout, .faq-layout, .ref-layout, .footer-grid { grid-template-columns: 1fr; }
+  .visit-grid, .svc-layout, .faq-layout, .footer-grid { grid-template-columns: 1fr; }
+  .ref-layout { grid-template: "summary" "terms" "form" / 1fr; }
+  .ref-layout > .card-form { margin-top: 44px; }
   .credential-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .make-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .svc-side, .faq-toc { position: static; }
@@ -344,6 +347,8 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 }
 @media (max-width: 767px) {
   .hero { min-height: 520px; }
+  .ref-layout { grid-template-areas: "summary" "form" "terms"; row-gap: 28px; }
+  .ref-box, .ref-layout > .card-form { margin: 0; }
 }
 @media (max-width: 1180px) and (min-width: 701px) {
   .rev-card { flex-basis: calc((100% - 32px) / 3); }
