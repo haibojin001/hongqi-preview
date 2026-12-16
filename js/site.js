@@ -117,14 +117,15 @@
     }
   }
 
-  // Review cards: arrow buttons page through the row; swipe and trackpad scrolling work without them.
+  // Card rows (reviews, questions): arrow buttons page through the row; swipe and trackpad scrolling work without them.
+  // Every card is in the HTML; data-auto="ms" also advances the row on a timer, with a pause button (not for reduced motion).
   document.querySelectorAll('.rev-carousel').forEach(function (box) {
     var track = box.querySelector('.rev-track');
     var prev = box.querySelector('.rev-prev');
     var next = box.querySelector('.rev-next');
     if (!track || !prev || !next) return;
     function step() {
-      var card = track.querySelector('.rev-card');
+      var card = track.firstElementChild;
       return card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
     }
     function update() {
@@ -142,41 +143,38 @@
     next.hidden = false;
     box.classList.add('ready');
     update();
-  });
 
-  // News video: the cover button starts the video (the video streams from its owner's server).
-  document.querySelectorAll('.nv-cover').forEach(function (cover) {
-    cover.addEventListener('click', function () {
-      var v = cover.parentNode.querySelector('video');
-      cover.hidden = true;
-      var started = v.play();
-      if (started && started.catch) started.catch(function () {});
-      v.focus();
-    });
-  });
-
-  // News video: the badge button swaps the window between the two videos (both stream from their owner's server).
-  document.querySelectorAll('.nv-switch').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var fig = btn.closest('figure');
-      var v = fig.querySelector('video');
-      var source = v.querySelector('source');
-      var cover = fig.querySelector('.nv-cover');
-      var cap = fig.querySelector('figcaption');
-      var label = btn.querySelector('.nb-label');
-      ['src', 'caption', 'label'].forEach(function (k) {
-        var a = btn.getAttribute('data-' + k), b = btn.getAttribute('data-' + k + '-alt');
-        btn.setAttribute('data-' + k, b);
-        btn.setAttribute('data-' + k + '-alt', a);
-        if (k === 'src') source.src = a;
-        if (k === 'caption') cap.textContent = a;
-        if (k === 'label') label.textContent = a;
-      });
-      if (cover) cover.hidden = true;
-      v.load();
-      var started = v.play();
-      if (started && started.catch) started.catch(function () {});
-      fig.querySelector('.nv-frame').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+    var every = parseInt(box.getAttribute('data-auto'), 10);
+    if (!every || calm) return;
+    var timer = null, stopped = false, hover = false, seen = true;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'carousel-toggle';
+    box.appendChild(btn);
+    function label() {
+      btn.innerHTML = '<i class="fa fa-' + (stopped ? 'play' : 'pause') + '" aria-hidden="true"></i> ' + box.getAttribute(stopped ? 'data-play' : 'data-pause');
+    }
+    function tick() {
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else go(1);
+    }
+    function run() {
+      clearInterval(timer);
+      timer = null;
+      if (!stopped && !hover && seen && !document.hidden) timer = setInterval(tick, every);
+    }
+    btn.addEventListener('click', function () { stopped = !stopped; label(); run(); });
+    [prev, next].forEach(function (b) { b.addEventListener('click', function () { stopped = true; label(); run(); }); });
+    track.addEventListener('pointerdown', function () { stopped = true; label(); run(); });
+    box.addEventListener('mouseenter', function () { hover = true; run(); });
+    box.addEventListener('mouseleave', function () { hover = false; run(); });
+    box.addEventListener('focusin', function () { hover = true; run(); });
+    box.addEventListener('focusout', function () { hover = false; run(); });
+    document.addEventListener('visibilitychange', run);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe(box);
+    }
+    label();
+    run();
   });
 })();
