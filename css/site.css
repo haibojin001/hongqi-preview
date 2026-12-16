@@ -40,6 +40,7 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .topbar-award { margin-left: auto; }
 .topbar .topbar-award i { color: #e0b33a; }
 .topbar-award + .topbar-right { margin-left: 0; }
+.topbar-right a + a { margin-left: 14px; }
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 3px solid var(--red); transition: box-shadow .2s; }
 .site-header.scrolled { box-shadow: 0 4px 18px rgba(0,0,0,.12); }
 .header-in { display: flex; align-items: center; gap: 24px; min-height: 84px; }
