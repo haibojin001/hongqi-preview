@@ -477,6 +477,10 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { opacity: 1; transform: scale(1.08); }
 .yt-facade:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 
+/* About: the shop's figures */
+.about-glance-h { font-size: 22px; text-transform: uppercase; margin: 20px 0 8px; }
+.about-glance { padding-left: 20px; margin: 0 0 16px; }
+.about-glance li { margin-bottom: 6px; }
 /* About: the makes we work on */
 .about-makes { max-width: 860px; }
 .about-makes > p { text-align: center; }
