@@ -252,7 +252,7 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.2; 
 .faq summary::after { content: "+"; position: absolute; right: 20px; top: 12px; font-size: 26px; color: var(--red); }
 .faq[open] summary::after { content: "–"; }
 .faq-a { padding: 0 20px 14px; }
-.faq-a h4 { font-size: 16px; margin-top: 12px; }
+.faq-a h3 { font-size: 16px; margin-top: 12px; }
 .faq-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
 .faq-toc { position: sticky; top: 110px; background: var(--gray); padding: 18px; border-radius: var(--radius); }
 .faq-toc ul { list-style: none; margin: 0; padding: 0; }
@@ -328,7 +328,7 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .site-footer { background: #0d0d0d; color: #aaa; font-size: 15px; }
 .site-footer a { color: #ddd; }
 .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px; padding: 60px 20px 40px; }
-.site-footer h4 { color: #fff; text-transform: uppercase; font-size: 17px; margin-top: 4px; }
+.site-footer h2 { color: #fff; text-transform: uppercase; font-size: 17px; margin-top: 4px; }
 .footer-logo { height: 70px; width: auto; border-radius: 4px; margin-bottom: 14px; }
 .plain { list-style: none; padding: 0; margin: 0; }
 .plain li { padding: 4px 0; }
