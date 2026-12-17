@@ -177,4 +177,20 @@
     label();
     run();
   });
+
+  // A YouTube video shows its still first; YouTube's player (no-cookie domain) loads only when someone presses play.
+  document.querySelectorAll('.yt-facade').forEach(function (link) {
+    link.addEventListener('click', function (ev) {
+      var id = link.getAttribute('data-yt');
+      if (!/^[\w-]{11}$/.test(id)) return;
+      ev.preventDefault();
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      frame.title = link.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      link.parentNode.replaceChild(frame, link);
+      frame.focus();
+    });
+  });
 })();

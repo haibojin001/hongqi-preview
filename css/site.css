@@ -461,3 +461,16 @@ a.make:hover { border-color: var(--red); text-decoration: none; }
 .news-more { margin: 18px 0 0; font-weight: 600; }
 .news-watch { padding-bottom: 0; }
 @media (max-width: 560px) { .news-embed iframe { height: 740px; } }
+
+/* About: the shop video, played from YouTube on click (site.js) */
+.about-video { max-width: 860px; margin-top: clamp(40px, 6vw, 72px); text-align: center; }
+.about-video > p { max-width: 680px; margin-left: auto; margin-right: auto; }
+.yt-video { margin: 20px 0 0; }
+.yt-video figcaption { margin-top: 8px; font-weight: 600; color: var(--ink); }
+.yt-embed { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
+.yt-embed > a, .yt-embed > iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.yt-embed img { width: 100%; height: 100%; object-fit: cover; }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 12px; background: #e00; opacity: .92; transition: opacity .15s, transform .15s; }
+.yt-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { opacity: 1; transform: scale(1.08); }
+.yt-facade:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
